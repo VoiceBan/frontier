@@ -22,6 +22,7 @@
 extern crate alloc;
 
 use alloc::vec::Vec;
+use core::fmt::Debug;
 use ethereum::{AuthorizationList, Log};
 use ethereum_types::{Address, Bloom};
 use scale_codec::{Decode, DecodeWithMemTracking, Encode};
@@ -30,7 +31,7 @@ use scale_info::TypeInfo;
 use sp_core::{H256, U256};
 use sp_runtime::{
 	traits::{Block as BlockT, HashingFor},
-	Permill, RuntimeDebug,
+	Permill,
 };
 use sp_state_machine::OverlayedChanges;
 
@@ -39,7 +40,7 @@ use sp_state_machine::OverlayedChanges;
 	Eq,
 	PartialEq,
 	Default,
-	RuntimeDebug,
+	Debug,
 	Encode,
 	Decode,
 	DecodeWithMemTracking,

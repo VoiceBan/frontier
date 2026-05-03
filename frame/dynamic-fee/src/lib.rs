@@ -23,6 +23,7 @@
 mod tests;
 
 use core::cmp::{max, min};
+use core::fmt::Debug;
 use frame_support::{inherent::IsFatalError, traits::Get, weights::Weight};
 use sp_core::U256;
 use sp_inherents::{InherentData, InherentIdentifier};
@@ -105,7 +106,7 @@ pub mod pallet {
 	#[pallet::storage]
 	pub type TargetMinGasPrice<T: Config> = StorageValue<_, U256>;
 
-	#[derive(Encode, Decode, DecodeWithMemTracking, RuntimeDebug, PartialEq)]
+	#[derive(Encode, Decode, DecodeWithMemTracking, Debug, PartialEq)]
 	pub enum InherentError {
 		/// The target gas price is too high compared to the current gas price.
 		TargetGasPriceTooHigh,

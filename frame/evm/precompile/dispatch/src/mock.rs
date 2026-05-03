@@ -84,6 +84,23 @@ impl pallet_utility::Config for Test {
 	type WeightInfo = pallet_utility::weights::SubstrateWeight<Test>;
 }
 
+impl<C> frame_system::offchain::CreateTransactionBase<C> for Test
+where
+	RuntimeCall: From<C>,
+{
+	type Extrinsic = sp_runtime::testing::TestXt<RuntimeCall, ()>;
+	type RuntimeCall = RuntimeCall;
+}
+
+impl<C> frame_system::offchain::CreateBare<C> for Test
+where
+	RuntimeCall: From<C>,
+{
+	fn create_bare(call: Self::RuntimeCall) -> Self::Extrinsic {
+		sp_runtime::testing::TestXt::new_bare(call)
+	}
+}
+
 parameter_types! {
 	pub const ExistentialDeposit: u64 = 0;
 }
@@ -102,6 +119,9 @@ impl pallet_balances::Config for Test {
 	type MaxReserves = ();
 	type MaxFreezes = ();
 	type DoneSlashHandler = ();
+	type InitialFreeFunding = sp_core::ConstU64<0>;
+	type PostStatsProvider = ();
+	type LocalAuthority = ();
 }
 
 parameter_types! {

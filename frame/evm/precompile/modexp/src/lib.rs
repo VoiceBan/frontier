@@ -84,7 +84,7 @@ fn calculate_gas_cost(
 		}
 
 		let mut words = max_length / 8;
-		if max_length % 8 > 0 {
+		if !max_length.is_multiple_of(8) {
 			words += 1;
 		}
 

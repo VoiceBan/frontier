@@ -27,7 +27,7 @@ use std::{cell::RefCell, rc::Rc};
 use frame_support::{
 	construct_runtime, derive_impl, parameter_types, traits::Everything, weights::Weight,
 };
-use sp_core::{H160, H256, U256};
+use sp_core::{ConstU128, H160, H256, U256};
 use sp_runtime::{
 	traits::{BlakeTwo256, IdentityLookup},
 	BuildStorage, Perbill,
@@ -44,6 +44,23 @@ use precompile_utils::{
 
 pub type AccountId = MockAccount;
 pub type Balance = u128;
+
+impl<C> frame_system::offchain::CreateTransactionBase<C> for Runtime
+where
+	RuntimeCall: From<C>,
+{
+	type Extrinsic = sp_runtime::testing::TestXt<RuntimeCall, ()>;
+	type RuntimeCall = RuntimeCall;
+}
+
+impl<C> frame_system::offchain::CreateBare<C> for Runtime
+where
+	RuntimeCall: From<C>,
+{
+	fn create_bare(call: Self::RuntimeCall) -> Self::Extrinsic {
+		sp_runtime::testing::TestXt::new_bare(call)
+	}
+}
 
 construct_runtime!(
 	pub enum Runtime {
@@ -108,6 +125,9 @@ impl pallet_balances::Config for Runtime {
 	type MaxReserves = ();
 	type MaxFreezes = ();
 	type DoneSlashHandler = ();
+	type InitialFreeFunding = ConstU128<0>;
+	type PostStatsProvider = ();
+	type LocalAuthority = ();
 }
 
 #[derive(Debug, Clone)]
